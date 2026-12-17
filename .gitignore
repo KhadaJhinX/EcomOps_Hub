@@ -1,0 +1,76 @@
+# ============================================================
+#  EcomOps Hub · Git 忽略规则（推送至 Gitee）
+#
+#  设计原则：只忽略「本机可再生的运行时产物 / 环境 / 编辑器私有文件」；
+#           源码与技术资产一律入库 —— backend、frontend、tests、data/kb、
+#           data/eval、docs（含提交截图）。
+#  说明：`storage/` 与 `data/templates/` 都由 backend/config.py 在首次启动时
+#        自动 mkdir 重建并在灌入示例数据集，因此不需要 .gitkeep 占位。
+# ============================================================
+
+# ---------------- Python 字节码与打包产物 ----------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+
+# ---------------- 项目级虚拟环境（每台机器各自重建，不入库）----------------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------------- 运行时数据（首启自动重建，不入库）----------------
+# storage/ 下含 SQLite 库与 WAL 旁路文件、程序化渲染的素材、导出文件
+storage/
+# 兜底：若用 ECOMOPS_STORAGE_DIR / ECOMOPS_DB_PATH 把数据指到仓库内别处
+*.db
+*.db-wal
+*.db-shm
+
+# 导入模板落盘目录（由 /api/import/templates/{kind} 生成）
+data/templates/
+
+# ---------------- 工具缓存 ----------------
+# ruff 是本项目的 Python 格式化器（见 Trae settings.json），每次运行都会生成
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+
+# ---------------- 编辑器 / IDE 私有文件 ----------------
+.idea/
+.vscode/
+.trae/
+.workbuddy/
+*.iml
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# ---------------- 操作系统 ----------------
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.lnk
+$RECYCLE.BIN/
+
+# ---------------- 本地配置与敏感信息 ----------------
+# 合规红线：本仓库不出现任何明文凭据（平台账号仅保存 vault:// 引用，见 README 第九节）
+.env
+.env.*
+*.local
+*.log
+logs/

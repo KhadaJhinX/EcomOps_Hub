@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>电商运营中枢 EcomOps Hub · 智能运营工作台</title>
+    <link rel="stylesheet" href="/css/app.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🛍️</text></svg>"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 左侧导航 -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">运</div>
+          <div class="brand-text">
+            <strong>电商运营中枢 EcomOps Hub</strong>
+            <span>智能运营工作台 v1.0</span>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <a class="nav-item" data-route="dashboard" href="#/dashboard">
+            <span class="nav-ico">◧</span><span>运营大盘</span>
+          </a>
+          <a class="nav-item" data-route="workbench" href="#/workbench">
+            <span class="nav-ico">◈</span><span>商品工作台</span>
+          </a>
+          <a class="nav-item" data-route="imports" href="#/imports">
+            <span class="nav-ico">◫</span><span>批量导入中心</span>
+          </a>
+          <a class="nav-item" data-route="assets" href="#/assets">
+            <span class="nav-ico">◨</span><span>素材审核队列</span>
+            <span class="nav-badge" id="navAssetBadge" hidden>0</span>
+          </a>
+          <a class="nav-item" data-route="settings" href="#/settings">
+            <span class="nav-ico">◐</span><span>系统与服务配置</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="capability">
+            <div class="capability-title">四端已装载</div>
+            <div class="cap-row">
+              <i class="dot dot-fe"></i>前端 · 运营工作台
+            </div>
+            <div class="cap-row">
+              <i class="dot dot-be"></i>后端 · API 与任务队列
+            </div>
+            <div class="cap-row">
+              <i class="dot dot-agent"></i>Agent · 编排与内容生成
+            </div>
+            <div class="cap-row">
+              <i class="dot dot-rag"></i>RAG · 混合检索知识库
+            </div>
+          </div>
+          <div class="engine-info" id="engineInfo">正在读取服务状态…</div>
+        </div>
+      </aside>
+
+      <!-- 侧栏遮罩：仅在移动端抽屉打开时出现，点击即收起 -->
+      <div class="sidebar-mask" id="sidebarMask" hidden></div>
+
+      <!-- 主区域 -->
+      <main class="main">
+        <header class="topbar">
+          <button
+            class="nav-toggle"
+            id="navToggle"
+            type="button"
+            aria-label="打开导航菜单"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <div class="crumbs" id="crumbs"><span>运营大盘</span></div>
+          <div class="topbar-actions">
+            <button
+              class="btn btn-ghost btn-sm"
+              id="btnRefresh"
+              title="刷新当前页"
+            >
+              刷新
+            </button>
+            <div class="role-switch">
+              <label>当前身份</label>
+              <select id="roleSelect">
+                <option value="operator">运营人员 · 小林</option>
+                <option value="supervisor">运营主管 · 周工</option>
+                <option value="admin">管理员 · admin</option>
+              </select>
+            </div>
+          </div>
+        </header>
+
+        <div class="content" id="view"></div>
+      </main>
+    </div>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+    <div class="modal-root" id="modalRoot" hidden>
+      <div class="modal-mask" data-close="1"></div>
+      <div class="modal-panel" id="modalPanel"></div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

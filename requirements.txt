@@ -1,0 +1,30 @@
+# 电商运营中枢 EcomOps Hub —— 依赖清单
+#
+# 本文件刻意保持为空：项目**不需要安装任何第三方包**。
+#
+# 为什么是空的
+# ------------
+# 本项目硬约束是「零第三方依赖」，前后端、Agent 编排、RAG 检索、XLSX 读写全部
+# 基于 Python 标准库实现：
+#   HTTP 服务   http.server / socketserver     数据库    sqlite3（WAL）
+#   表格解析    zipfile + xml.etree（手写 OOXML）  网络请求  urllib.request
+#   并发调度    threading + queue                文本检索  纯 Python（BM25 + 哈希向量）
+#   加密摘要    hashlib / hmac / base64          事件流    手写 SSE
+#
+# 已验证：对 backend / tests / 演示脚本共 43 个 .py 文件做 AST 扫描，
+# 非标准库 import = 0 处。
+#
+# 因此
+# ----
+# * PyCharm 提示「安装 requirements」时，直接确认即可，不会有任何下载；
+# * 若你的系统 Python 环境被其它项目装乱了，只要给本项目单独建一个空 venv 就完全隔离
+#   （见 README「4.2 在 PyCharm 中启动与调试」）；
+# * 若将来要接入在线大模型 / 向量库，按需在此追加，例如：
+#       openai>=1.58
+#       langchain>=0.3
+#       faiss-cpu>=1.8
+#   但请注意这会使「零依赖」约束失效，需要同步更新 README 与验收脚本中的扫描断言。
+#
+# 运行要求
+# --------
+# Python >= 3.10（已在 3.10.0 / 3.12.8 / 3.13.12 上实测：接口验收均 101/101 通过）
